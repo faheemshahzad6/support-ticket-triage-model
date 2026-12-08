@@ -16,9 +16,10 @@
     "test": 5374
   },
   "timings_s": {
-    "fit_grid_s": 8.760258374999466,
-    "predict_val_and_test_s": 0.265546208998785
+    "fit_grid_s": 9.768019916999037,
+    "predict_val_and_test_s": 0.25450966699827404
   },
+  "peak_memory_gb_process": 1.566113792,
   "machine_shared": true,
   "environment": {
     "python": "3.12.16",

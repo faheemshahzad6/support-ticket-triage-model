@@ -20,7 +20,8 @@ Priority is decided per intent, so it is only as fine as the intents. A ticket t
 
 ## Hard cases
 
-- Banking77 `card_payment_not_recognised` and `cash_withdrawal_not_recognised` sit next to `card_payment_fee_charged` and `extra_charge_on_statement` in wording ("there is a payment I don't understand"). The first two are fraud checks and urgent; the last two are fee questions and normal. This pair is the costliest confusion in the set, because it moves a fraud case into a normal queue.
+- Banking77 `card_payment_not_recognised` and `direct_debit_payment_not_recognised` sit next to `card_payment_fee_charged` and `extra_charge_on_statement` in wording ("there is a payment on my statement I don't understand"). The first two are fraud checks and urgent; the last two are fee questions and normal. Mixing them up moves a possible fraud case into a normal queue, which is why the README reports urgent tickets marked not urgent as its own number.
+- Banking77 `transfer_not_received_by_recipient` (urgent: money may be lost) reads much like `transfer_timing` and `failed_transfer` (normal). The guide keeps it urgent because the customer is reporting money that has not arrived, not asking how long a transfer takes.
 - Banking77 `Refund_not_showing_up` and `request_refund` both go to Payments and transfers, because the refund is a payment the team traces.
 - Bitext `check_cancellation_fee` goes to Billing and payments, not to Orders and delivery, because the question is about a charge.
 - Bitext `newsletter_subscription` goes to Accounts and access, because the change is made in the customer's profile.

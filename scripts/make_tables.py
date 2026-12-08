@@ -23,6 +23,8 @@ def load(name: str) -> dict | None:
 
 
 def pct(x: float, d: int = 1) -> str:
+    if d == 1 and 0.999 < x < 1:  # keep 99.98% from printing as 100.0%
+        d = 2
     return f"{100 * x:.{d}f}%"
 
 
@@ -85,6 +87,15 @@ def routing_table() -> str:
                   "Error among routed, test (95% interval)", "Urgent tickets routed as not urgent, test"], rows)
 
 
+def confusion_table() -> str:
+    rows = []
+    for key, label in MODELS:
+        res = load(f"banking77_{key}.json")
+        for c in (res or {}).get("urgent_missed_top_confusions", []):
+            rows.append([label, f"`{c['true_intent']}`", f"`{c['predicted_intent']}`", str(c["count"])])
+    return table(["Model", "True intent (urgent)", "Predicted intent (not urgent)", "Test tickets"], rows)
+
+
 def calibration_table() -> str:
     rows = []
     for ds in DATASETS:
@@ -108,9 +119,9 @@ def data_table() -> str:
         if d:
             s = d["split_sizes"]
             rows.append([NAMES[ds], f"{d['intents']}", f"{d['teams']}", f"{s['train']:,}", f"{s['val']:,}",
-                         f"{s['test']:,}", str(d["texts_in_more_than_one_split"])])
+                         f"{s['test']:,}", f"{d['duplicate_rows']:,}", str(d["texts_in_more_than_one_split"])])
     return table(["Dataset", "Intents", "Teams", "Train tickets", "Validation tickets", "Test tickets",
-                  "Texts found in more than one split"], rows)
+                  "Exact duplicate rows", "Texts found in more than one split"], rows)
 
 
 def timing_table() -> str:
@@ -128,10 +139,11 @@ def timing_table() -> str:
                 per += 1000 * t["embed_all_splits_s"] / sum(tr["sizes"].values())
             rows.append([NAMES[ds], label, f"C = {tr['c_chosen']:g}", embed, f"{t['fit_grid_s']:.0f} s",
                          f"{per:.2f} ms",
-                         "yes" if tr["machine_shared"] else "no"])
+                         f"{tr['peak_memory_gb_process']:.1f} GB", "yes" if tr["machine_shared"] else "no"])
     return table(["Dataset", "Model", "Chosen on validation", "Embedding all splits, CPU",
                   "Training 4 values of C, CPU",
-                  "Prediction per ticket, including embedding and model load", "Machine shared during run"], rows)
+                  "Prediction per ticket, including embedding and model load",
+                  "Peak memory, training process", "Machine shared during run"], rows)
 
 
 def guide_tables() -> str:
@@ -160,12 +172,73 @@ def replace(text: str, marker: str, body: str) -> str:
     return pattern.sub(lambda m: m.group(1) + body + "\n" + m.group(2), text)
 
 
+def routing_at(ds: str, key: str, target: float) -> dict:
+    return next(r for r in load(f"{ds}_{key}.json")["routing"] if r["target_error"] == target)["test"]
+
+
+def headline() -> str:
+    base, tf = load("banking77_baselines.json"), load("banking77_tfidf.json")
+    if not (base and tf):
+        return "Results pending."
+    r = routing_at("banking77", "tfidf", 0.02)
+    n = r["routed"] + r["to_person"]
+    return (f"On the Banking77 test set of {n:,} customer messages, hand-written keyword rules put "
+            f"{pct(base['keyword_rules']['team']['accuracy'])} of tickets in the right team and TF-IDF with logistic "
+            f"regression put {pct(tf['levels']['team']['scores']['accuracy'])} there. With the threshold chosen on "
+            f"validation for at most 2% wrong decisions (team or priority), the model routed "
+            f"{pct(r['share_routed'])} of the test tickets automatically, made a wrong decision on "
+            f"{pct(r['error_among_routed'], 2)} of those, and passed the other {pct(1 - r['share_routed'])} to a person.")
+
+
+def findings() -> str:
+    base, tf, em = (load(f"banking77_{k}.json") for k in ("baselines", "tfidf", "embed"))
+    bx_tf, bx_em = load("bitext_tfidf.json"), load("bitext_embed.json")
+    if not all((base, tf, em, bx_tf, bx_em)):
+        return "Findings pending."
+    def acc(r: dict) -> float:
+        return r["levels"]["team"]["scores"]["accuracy"]
+
+    def urg(r: dict) -> dict:
+        return r["levels"]["priority"]["urgent"]
+
+    kw = base["keyword_rules"]
+    gap = 100 * (min(acc(tf), acc(em)) - kw["team"]["accuracy"])
+    r2t, r2e, r1e = routing_at("banking77", "tfidf", 0.02), routing_at("banking77", "embed", 0.02), routing_at(
+        "banking77", "embed", 0.01)
+    n_urg = kw["urgent"]["urgent_tickets"]
+    lines = [
+        (f"- On Banking77, a learned model beats the keyword rules by at least {gap:.0f} percentage points of team "
+         f"accuracy, and the learned models mark far fewer urgent tickets as not urgent "
+         f"({urg(tf)['urgent_marked_not_urgent']} and {urg(em)['urgent_marked_not_urgent']} of {n_urg}, against "
+         f"{kw['urgent']['urgent_marked_not_urgent']} of {n_urg} for the keywords)."),
+        (f"- The sentence-embedding model is slightly more accurate than TF-IDF and, more usefully, routes more tickets "
+         f"at the same target: {pct(r2e['share_routed'])} against {pct(r2t['share_routed'])} at a 2% target. At the 1% "
+         f"target its test error was {pct(r1e['error_among_routed'], 2)}; the 95% interval "
+         f"({pct(r1e['error_among_routed_ci95'][0], 2)} to {pct(r1e['error_among_routed_ci95'][1], 2)}) shows how much "
+         f"such a number moves on {r1e['routed'] + r1e['to_person']:,} tickets."),
+        (f"- Calibration changes how readable the confidence is, much more than which tickets get routed. The raw "
+         f"logistic regression was underconfident (fitted temperatures {tf['temperature']:.2f} and "
+         f"{em['temperature']:.2f}, below 1), so a raw score of 0.8 meant right more often than eight times in ten. "
+         f"Temperature scaling cut the calibration error of the routing decision from "
+         f"{pct(tf['levels']['team_and_priority']['ece_test_raw'], 2)} to "
+         f"{pct(tf['levels']['team_and_priority']['ece_test_temperature'], 2)} for TF-IDF. The threshold is chosen "
+         f"directly from the validation error rate, so it would pick a similar set of tickets without calibration; what "
+         f"calibration adds is that the number shown to an agent means what it says."),
+        (f"- Bitext is too easy to test routing. It is a synthetic, template-generated set, and the models put "
+         f"{pct(acc(bx_tf))} and {pct(acc(bx_em))} of its test tickets in the right team, so every target is met while "
+         f"routing almost everything. It is kept as a second check that the pipeline is not tuned to one dataset, not as "
+         f"evidence of how the model does on real tickets."),
+    ]
+    return "\n".join(lines)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     targets = {
-        ROOT / "README.md": {"results": main_tables(), "routing": routing_table(), "calibration": calibration_table(),
+        ROOT / "README.md": {"headline": headline(), "findings": findings(), "results": main_tables(), "routing": routing_table(), "calibration": calibration_table(),
+                             "confusions": confusion_table(),
                              "data": data_table(), "timing": timing_table()},
         ROOT / "docs" / "LABEL_GUIDE.md": {"guide": guide_tables()},
     }

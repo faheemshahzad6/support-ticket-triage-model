@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import os
+import resource
+import sys
 import time
 
 import numpy as np
@@ -28,6 +30,12 @@ def embed(texts: list[str]) -> np.ndarray:
     torch.set_num_threads(threads())
     model = SentenceTransformer(EMBED_MODEL, device="cpu")
     return model.encode(texts, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
+
+
+def peak_memory_gb() -> float:
+    """Peak resident memory of this process so far (macOS reports bytes, Linux kilobytes)."""
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return rss / 1e9 if sys.platform == "darwin" else rss / 1e6
 
 
 def run(name: str, kind: str, limit: int | None) -> None:
@@ -74,6 +82,7 @@ def run(name: str, kind: str, limit: int | None) -> None:
         "dataset": name, "model": kind, "embedding_model": EMBED_MODEL if kind == "embed" else None,
         "seed": SEED, "c_grid_val_intent_accuracy": grid, "c_chosen": c_best,
         "sizes": {s: len(p) for s, p in parts.items()}, "timings_s": timings,
+        "peak_memory_gb_process": peak_memory_gb(),
         "machine_shared": os.environ.get("TRIAGE_MACHINE_SHARED", "0") == "1",
         "environment": environment(),
     })

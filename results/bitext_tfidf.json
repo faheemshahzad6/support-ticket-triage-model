@@ -143,5 +143,12 @@
         "urgent_routed_as_not_urgent": 2
       }
     }
+  ],
+  "urgent_missed_top_confusions": [
+    {
+      "true_intent": "registration_problems",
+      "predicted_intent": "create_account",
+      "count": 2
+    }
   ]
 }

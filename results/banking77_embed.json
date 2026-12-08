@@ -143,5 +143,32 @@
         "urgent_routed_as_not_urgent": 20
       }
     }
+  ],
+  "urgent_missed_top_confusions": [
+    {
+      "true_intent": "transfer_not_received_by_recipient",
+      "predicted_intent": "balance_not_updated_after_bank_transfer",
+      "count": 3
+    },
+    {
+      "true_intent": "wrong_amount_of_cash_received",
+      "predicted_intent": "declined_cash_withdrawal",
+      "count": 2
+    },
+    {
+      "true_intent": "transfer_not_received_by_recipient",
+      "predicted_intent": "failed_transfer",
+      "count": 2
+    },
+    {
+      "true_intent": "direct_debit_payment_not_recognised",
+      "predicted_intent": "extra_charge_on_statement",
+      "count": 2
+    },
+    {
+      "true_intent": "lost_or_stolen_card",
+      "predicted_intent": "verify_my_identity",
+      "count": 1
+    }
   ]
 }

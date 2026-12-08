@@ -16,10 +16,11 @@
     "test": 3080
   },
   "timings_s": {
-    "embed_all_splits_s": 14.808756375001394,
-    "fit_grid_s": 1.438001416001498,
-    "predict_val_and_test_s": 0.0015864580000197748
+    "embed_all_splits_s": 13.511445124999227,
+    "fit_grid_s": 1.4413540420009667,
+    "predict_val_and_test_s": 0.0015471670012630057
   },
+  "peak_memory_gb_process": 1.087127552,
   "machine_shared": true,
   "environment": {
     "python": "3.12.16",

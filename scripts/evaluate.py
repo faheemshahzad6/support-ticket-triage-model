@@ -90,6 +90,12 @@ def run(name: str, kind: str, smoke: bool) -> None:
         res.pop("predictions")
         res.pop("correct")
         out["levels"][level] = res
+    pred_intent = classes[z["test_proba"].argmax(1)]
+    test = rows["test"]
+    missed = (test["priority"] == "urgent").to_numpy() & (pd.Series(pred_intent).map(maps["priority"]) != "urgent").to_numpy()
+    pairs = pd.Series(list(zip(test["intent"].to_numpy()[missed], pred_intent[missed]))).value_counts().head(5)
+    out["urgent_missed_top_confusions"] = [{"true_intent": a, "predicted_intent": b, "count": int(n)}
+                                           for (a, b), n in pairs.items()]
     write_json(f"{tag}.json", out)
     r2 = next(r for r in out["routing"] if r["target_error"] == 0.02)["test"]
     print(tag, "team acc", round(out["levels"]["team"]["scores"]["accuracy"], 4),

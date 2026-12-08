@@ -23,6 +23,7 @@ def main() -> None:
             "test_team_counts": df[df.split == "test"]["team"].value_counts().to_dict(),
             "test_priority_counts": df[df.split == "test"]["priority"].value_counts().to_dict(),
             "texts_in_more_than_one_split": crossing,
+            "duplicate_rows": int(norm.duplicated().sum()),
         })
         print(name, df["split"].value_counts().to_dict(), "crossing texts:", crossing)
 

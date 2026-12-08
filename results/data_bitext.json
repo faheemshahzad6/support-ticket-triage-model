@@ -21,5 +21,6 @@
     "low": 1384,
     "urgent": 999
   },
-  "texts_in_more_than_one_split": 0
+  "texts_in_more_than_one_split": 0,
+  "duplicate_rows": 2598
 }
