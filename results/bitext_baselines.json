@@ -1,0 +1,74 @@
+{
+  "dataset": "bitext",
+  "split": "test",
+  "majority_class": {
+    "team_label": "Orders and delivery",
+    "priority_label": "normal",
+    "team": {
+      "n": 5374,
+      "accuracy": 0.29642724227763306,
+      "accuracy_ci95": [
+        0.28436601326032,
+        0.3087793110645913
+      ],
+      "macro_f1": 0.09145973876847999
+    },
+    "priority": {
+      "n": 5374,
+      "accuracy": 0.5565686639374767,
+      "accuracy_ci95": [
+        0.5432504387857138,
+        0.5698060707254626
+      ],
+      "macro_f1": 0.2383741781231321
+    },
+    "team_and_priority": {
+      "n": 5374,
+      "accuracy": 0.2223669519910681,
+      "accuracy_ci95": [
+        0.21144940041033206,
+        0.23368115159402597
+      ],
+      "macro_f1": 0.02798693162523274
+    },
+    "urgent": {
+      "urgent_tickets": 999,
+      "urgent_recall": 0.0,
+      "urgent_marked_not_urgent": 999
+    }
+  },
+  "keyword_rules": {
+    "team": {
+      "n": 5374,
+      "accuracy": 0.843133606252326,
+      "accuracy_ci95": [
+        0.8331654258618358,
+        0.8526115594625366
+      ],
+      "macro_f1": 0.8494326439485382
+    },
+    "priority": {
+      "n": 5374,
+      "accuracy": 0.6898027540007443,
+      "accuracy_ci95": [
+        0.6773031530039344,
+        0.7020311881190915
+      ],
+      "macro_f1": 0.5781448251390678
+    },
+    "team_and_priority": {
+      "n": 5374,
+      "accuracy": 0.6278377372534425,
+      "accuracy_ci95": [
+        0.6148267070301046,
+        0.6406661286086395
+      ],
+      "macro_f1": 0.5079496701659362
+    },
+    "urgent": {
+      "urgent_tickets": 999,
+      "urgent_recall": 0.3183183183183183,
+      "urgent_marked_not_urgent": 681
+    }
+  }
+}

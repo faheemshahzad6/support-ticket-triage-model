@@ -1,0 +1,25 @@
+{
+  "dataset": "bitext",
+  "seed": 20261209,
+  "rows": 26872,
+  "split_sizes": {
+    "train": 18810,
+    "test": 5374,
+    "val": 2688
+  },
+  "intents": 27,
+  "teams": 5,
+  "test_team_counts": {
+    "Orders and delivery": 1593,
+    "Accounts and access": 1396,
+    "Billing and payments": 989,
+    "Customer care": 799,
+    "Refunds": 597
+  },
+  "test_priority_counts": {
+    "normal": 2991,
+    "low": 1384,
+    "urgent": 999
+  },
+  "texts_in_more_than_one_split": 0
+}

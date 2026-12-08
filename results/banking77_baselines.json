@@ -1,0 +1,74 @@
+{
+  "dataset": "banking77",
+  "split": "test",
+  "majority_class": {
+    "team_label": "Payments and transfers",
+    "priority_label": "normal",
+    "team": {
+      "n": 3080,
+      "accuracy": 0.2077922077922078,
+      "accuracy_ci95": [
+        0.19383155110675576,
+        0.22248088206101785
+      ],
+      "macro_f1": 0.057347670250896064
+    },
+    "priority": {
+      "n": 3080,
+      "accuracy": 0.6493506493506493,
+      "accuracy_ci95": [
+        0.6323218622593201,
+        0.6660073385660401
+      ],
+      "macro_f1": 0.26246719160104987
+    },
+    "team_and_priority": {
+      "n": 3080,
+      "accuracy": 0.16883116883116883,
+      "accuracy_ci95": [
+        0.15601576994483457,
+        0.18247165431197548
+      ],
+      "macro_f1": 0.020634920634920634
+    },
+    "urgent": {
+      "urgent_tickets": 400,
+      "urgent_recall": 0.0,
+      "urgent_marked_not_urgent": 400
+    }
+  },
+  "keyword_rules": {
+    "team": {
+      "n": 3080,
+      "accuracy": 0.6698051948051948,
+      "accuracy_ci95": [
+        0.6529937956220763,
+        0.6861935348815399
+      ],
+      "macro_f1": 0.620580745659027
+    },
+    "priority": {
+      "n": 3080,
+      "accuracy": 0.6954545454545454,
+      "accuracy_ci95": [
+        0.6789660809847815,
+        0.7114560470518854
+      ],
+      "macro_f1": 0.547541321149339
+    },
+    "team_and_priority": {
+      "n": 3080,
+      "accuracy": 0.48798701298701297,
+      "accuracy_ci95": [
+        0.470359693475981,
+        0.5056442621098053
+      ],
+      "macro_f1": 0.30993694957505175
+    },
+    "urgent": {
+      "urgent_tickets": 400,
+      "urgent_recall": 0.325,
+      "urgent_marked_not_urgent": 270
+    }
+  }
+}

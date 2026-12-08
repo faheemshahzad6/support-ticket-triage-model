@@ -1,0 +1,26 @@
+{
+  "dataset": "banking77",
+  "seed": 20261209,
+  "rows": 13083,
+  "split_sizes": {
+    "train": 8502,
+    "test": 3080,
+    "val": 1501
+  },
+  "intents": 77,
+  "teams": 6,
+  "test_team_counts": {
+    "Cards": 840,
+    "Cash and top-ups": 680,
+    "Payments and transfers": 640,
+    "Account and identity": 360,
+    "Fees and exchange": 320,
+    "Fraud and security": 240
+  },
+  "test_priority_counts": {
+    "normal": 2000,
+    "low": 680,
+    "urgent": 400
+  },
+  "texts_in_more_than_one_split": 9
+}
