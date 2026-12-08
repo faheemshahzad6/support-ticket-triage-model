@@ -1,0 +1,36 @@
+{
+  "dataset": "banking77",
+  "model": "embed",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "seed": 20261209,
+  "c_grid_val_intent_accuracy": {
+    "1.0": 0.90473017988008,
+    "10.0": 0.9193870752831446,
+    "30.0": 0.9227181878747501,
+    "100.0": 0.9180546302465024
+  },
+  "c_chosen": 30.0,
+  "sizes": {
+    "train": 8502,
+    "val": 1501,
+    "test": 3080
+  },
+  "timings_s": {
+    "embed_all_splits_s": 14.808756375001394,
+    "fit_grid_s": 1.438001416001498,
+    "predict_val_and_test_s": 0.0015864580000197748
+  },
+  "machine_shared": true,
+  "environment": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "threads": 4,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "dataset": "bitext",
+  "model": "embed",
+  "temperature": 0.6994033332274023,
+  "intent_test_accuracy": 0.9959062151097878,
+  "levels": {
+    "team": {
+      "scores": {
+        "n": 5374,
+        "accuracy": 0.9994417566058802,
+        "accuracy_ci95": [
+          0.9983598395797988,
+          0.9998101325517716
+        ],
+        "macro_f1": 0.9993666713774374
+      },
+      "ece_test_raw": 0.002117174783957901,
+      "ece_val_raw": 0.0027629627092253827,
+      "ece_test_temperature": 0.0002910691896778804,
+      "ece_val_temperature": 0.0008227567720626353,
+      "ece_test_isotonic": 0.000554324338814971
+    },
+    "priority": {
+      "scores": {
+        "n": 5374,
+        "accuracy": 0.9983252698176405,
+        "accuracy_ci95": [
+          0.9968199327799645,
+          0.9991186608744116
+        ],
+        "macro_f1": 0.9981814485603024
+      },
+      "urgent": {
+        "urgent_tickets": 999,
+        "urgent_recall": 0.995995995995996,
+        "urgent_marked_not_urgent": 4
+      },
+      "ece_test_raw": 0.0033587952184996202,
+      "ece_val_raw": 0.0033786668486538904,
+      "ece_test_temperature": 0.0007171758242951642,
+      "ece_val_temperature": 0.0012701580611368583,
+      "ece_test_isotonic": 0.0013274169534967066
+    },
+    "team_and_priority": {
+      "scores": {
+        "n": 5374,
+        "accuracy": 0.9981391886862672,
+        "accuracy_ci95": [
+          0.9965777790150824,
+          0.9989889182264279
+        ],
+        "macro_f1": 0.9977422495884257
+      },
+      "ece_test_raw": 0.0033920980992706196,
+      "ece_val_raw": 0.004427182077918047,
+      "ece_test_temperature": 0.000994471627227642,
+      "ece_val_temperature": 0.0013631751450399019,
+      "ece_test_isotonic": 0.0017321208761578101
+    }
+  },
+  "routing": [
+    {
+      "target_error": 0.01,
+      "val": {
+        "threshold": 0.5608256459236145,
+        "share_routed": 1.0,
+        "routed": 2688,
+        "to_person": 0,
+        "error_among_routed": 0.0026041666666666665,
+        "error_among_routed_ci95": [
+          0.0012620192661634585,
+          0.0053660081779476655
+        ],
+        "wrong_among_routed": 7
+      },
+      "test": {
+        "threshold": 0.5608256459236145,
+        "share_routed": 0.9996278377372534,
+        "routed": 5372,
+        "to_person": 2,
+        "error_among_routed": 0.0018615040953090098,
+        "error_among_routed_ci95": [
+          0.0010114583129447205,
+          0.0034234937883225493
+        ],
+        "wrong_among_routed": 10,
+        "urgent_routed_as_not_urgent": 4
+      }
+    },
+    {
+      "target_error": 0.02,
+      "val": {
+        "threshold": 0.5608256459236145,
+        "share_routed": 1.0,
+        "routed": 2688,
+        "to_person": 0,
+        "error_among_routed": 0.0026041666666666665,
+        "error_among_routed_ci95": [
+          0.0012620192661634585,
+          0.0053660081779476655
+        ],
+        "wrong_among_routed": 7
+      },
+      "test": {
+        "threshold": 0.5608256459236145,
+        "share_routed": 0.9996278377372534,
+        "routed": 5372,
+        "to_person": 2,
+        "error_among_routed": 0.0018615040953090098,
+        "error_among_routed_ci95": [
+          0.0010114583129447205,
+          0.0034234937883225493
+        ],
+        "wrong_among_routed": 10,
+        "urgent_routed_as_not_urgent": 4
+      }
+    },
+    {
+      "target_error": 0.05,
+      "val": {
+        "threshold": 0.5608256459236145,
+        "share_routed": 1.0,
+        "routed": 2688,
+        "to_person": 0,
+        "error_among_routed": 0.0026041666666666665,
+        "error_among_routed_ci95": [
+          0.0012620192661634585,
+          0.0053660081779476655
+        ],
+        "wrong_among_routed": 7
+      },
+      "test": {
+        "threshold": 0.5608256459236145,
+        "share_routed": 0.9996278377372534,
+        "routed": 5372,
+        "to_person": 2,
+        "error_among_routed": 0.0018615040953090098,
+        "error_among_routed_ci95": [
+          0.0010114583129447205,
+          0.0034234937883225493
+        ],
+        "wrong_among_routed": 10,
+        "urgent_routed_as_not_urgent": 4
+      }
+    }
+  ]
+}

@@ -124,11 +124,14 @@ def timing_table() -> str:
             embed = f"{t['embed_all_splits_s']:.0f} s" if "embed_all_splits_s" in t else "not needed"
             n_pred = tr["sizes"]["val"] + tr["sizes"]["test"]
             per = 1000 * t["predict_val_and_test_s"] / n_pred
+            if "embed_all_splits_s" in t:
+                per += 1000 * t["embed_all_splits_s"] / sum(tr["sizes"].values())
             rows.append([NAMES[ds], label, f"C = {tr['c_chosen']:g}", embed, f"{t['fit_grid_s']:.0f} s",
-                         f"{per:.3f} ms" + ("" if "embed_all_splits_s" not in t else " (after embedding)"),
+                         f"{per:.2f} ms",
                          "yes" if tr["machine_shared"] else "no"])
     return table(["Dataset", "Model", "Chosen on validation", "Embedding all splits, CPU",
-                  "Training 3 values of C, CPU", "Prediction per ticket", "Machine shared during run"], rows)
+                  "Training 4 values of C, CPU",
+                  "Prediction per ticket, including embedding and model load", "Machine shared during run"], rows)
 
 
 def guide_tables() -> str:

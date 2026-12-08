@@ -1,0 +1,36 @@
+{
+  "dataset": "bitext",
+  "model": "embed",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "seed": 20261209,
+  "c_grid_val_intent_accuracy": {
+    "1.0": 0.9929315476190477,
+    "10.0": 0.9936755952380952,
+    "30.0": 0.9947916666666666,
+    "100.0": 0.9944196428571429
+  },
+  "c_chosen": 30.0,
+  "sizes": {
+    "train": 18810,
+    "val": 2688,
+    "test": 5374
+  },
+  "timings_s": {
+    "embed_all_splits_s": 13.625320040999213,
+    "fit_grid_s": 0.7011154170013469,
+    "predict_val_and_test_s": 0.0014572919990314404
+  },
+  "machine_shared": true,
+  "environment": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "threads": 4,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0"
+    }
+  }
+}

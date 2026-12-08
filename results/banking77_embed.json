@@ -1,0 +1,147 @@
+{
+  "dataset": "banking77",
+  "model": "embed",
+  "temperature": 0.8889025659780522,
+  "intent_test_accuracy": 0.9275974025974026,
+  "levels": {
+    "team": {
+      "scores": {
+        "n": 3080,
+        "accuracy": 0.9788961038961039,
+        "accuracy_ci95": [
+          0.9731916372820902,
+          0.9834074305818364
+        ],
+        "macro_f1": 0.9753026868705034
+      },
+      "ece_test_raw": 0.023240129369032782,
+      "ece_val_raw": 0.02174376575729199,
+      "ece_test_temperature": 0.01398639046139531,
+      "ece_val_temperature": 0.015480494038571052,
+      "ece_test_isotonic": 0.004759531526209507
+    },
+    "priority": {
+      "scores": {
+        "n": 3080,
+        "accuracy": 0.9720779220779221,
+        "accuracy_ci95": [
+          0.9656453883787286,
+          0.9773343029257795
+        ],
+        "macro_f1": 0.9644337028964637
+      },
+      "urgent": {
+        "urgent_tickets": 400,
+        "urgent_recall": 0.945,
+        "urgent_marked_not_urgent": 22
+      },
+      "ece_test_raw": 0.018070624304282284,
+      "ece_val_raw": 0.01398444040706365,
+      "ece_test_temperature": 0.010636075586080585,
+      "ece_val_temperature": 0.009916977831556477,
+      "ece_test_isotonic": 0.005715286615607062
+    },
+    "team_and_priority": {
+      "scores": {
+        "n": 3080,
+        "accuracy": 0.961038961038961,
+        "accuracy_ci95": [
+          0.9536109217364978,
+          0.9673183503765704
+        ],
+        "macro_f1": 0.9518363742943625
+      },
+      "ece_test_raw": 0.026265394368342,
+      "ece_val_raw": 0.026080040416266416,
+      "ece_test_temperature": 0.013198967723103317,
+      "ece_val_temperature": 0.015541990227416582,
+      "ece_test_isotonic": 0.008848108544752145
+    }
+  },
+  "routing": [
+    {
+      "target_error": 0.01,
+      "val": {
+        "threshold": 0.8468554019927979,
+        "share_routed": 0.8880746169220519,
+        "routed": 1333,
+        "to_person": 168,
+        "error_among_routed": 0.009752438109527382,
+        "error_among_routed_ci95": [
+          0.005708125631931741,
+          0.01661433949781886
+        ],
+        "wrong_among_routed": 13
+      },
+      "test": {
+        "threshold": 0.8468554019927979,
+        "share_routed": 0.8905844155844156,
+        "routed": 2743,
+        "to_person": 337,
+        "error_among_routed": 0.01020780167699599,
+        "error_among_routed_ci95": [
+          0.0070718545123066145,
+          0.014713748268720147
+        ],
+        "wrong_among_routed": 28,
+        "urgent_routed_as_not_urgent": 7
+      }
+    },
+    {
+      "target_error": 0.02,
+      "val": {
+        "threshold": 0.7153245210647583,
+        "share_routed": 0.9373750832778148,
+        "routed": 1407,
+        "to_person": 94,
+        "error_among_routed": 0.01990049751243781,
+        "error_among_routed_ci95": [
+          0.013803853419230894,
+          0.028611680684668506
+        ],
+        "wrong_among_routed": 28
+      },
+      "test": {
+        "threshold": 0.7153245210647583,
+        "share_routed": 0.9363636363636364,
+        "routed": 2884,
+        "to_person": 196,
+        "error_among_routed": 0.017337031900138695,
+        "error_among_routed_ci95": [
+          0.013175427627318523,
+          0.02278277728253526
+        ],
+        "wrong_among_routed": 50,
+        "urgent_routed_as_not_urgent": 10
+      }
+    },
+    {
+      "target_error": 0.05,
+      "val": {
+        "threshold": 0.2653568685054779,
+        "share_routed": 1.0,
+        "routed": 1501,
+        "to_person": 0,
+        "error_among_routed": 0.039973351099267154,
+        "error_among_routed_ci95": [
+          0.03118051817502903,
+          0.05111492076020508
+        ],
+        "wrong_among_routed": 60
+      },
+      "test": {
+        "threshold": 0.2653568685054779,
+        "share_routed": 0.9996753246753247,
+        "routed": 3079,
+        "to_person": 1,
+        "error_among_routed": 0.03864891198441052,
+        "error_among_routed_ci95": [
+          0.03239516455892081,
+          0.046052459866544306
+        ],
+        "wrong_among_routed": 119,
+        "urgent_routed_as_not_urgent": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "dataset": "banking77",
+  "model": "tfidf",
+  "embedding_model": null,
+  "seed": 20261209,
+  "c_grid_val_intent_accuracy": {
+    "1.0": 0.8887408394403731,
+    "10.0": 0.899400399733511,
+    "30.0": 0.9000666222518321,
+    "100.0": 0.8967355096602265
+  },
+  "c_chosen": 30.0,
+  "sizes": {
+    "train": 8502,
+    "val": 1501,
+    "test": 3080
+  },
+  "timings_s": {
+    "fit_grid_s": 25.756322625000394,
+    "predict_val_and_test_s": 0.18167770800027938
+  },
+  "machine_shared": true,
+  "environment": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "threads": 4,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0"
+    }
+  }
+}

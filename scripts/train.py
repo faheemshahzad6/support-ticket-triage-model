@@ -17,7 +17,7 @@ from support_ticket_triage_model.data import SEED
 from support_ticket_triage_model.io import DATASETS, PREDS, PROCESSED, environment, threads, write_json
 from support_ticket_triage_model.models import embedding_lr, tfidf_lr
 
-C_GRID = (1.0, 10.0, 30.0)
+C_GRID = (1.0, 10.0, 30.0, 100.0)
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
