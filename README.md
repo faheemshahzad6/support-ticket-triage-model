@@ -1,5 +1,7 @@
 # Support ticket triage model
 
+Built and measured by [Coreferent](https://www.coreferent.com): how many support messages a small classifier routes to the right team, and how many it can route automatically. Write-up: [coreferent.com/work/support-ticket-triage-model](https://www.coreferent.com/work/support-ticket-triage-model). Every result we have measured: [coreferent.com/results](https://www.coreferent.com/results).
+
 A small text classifier that reads a support ticket, decides which team should handle it and how urgent it is, and sends the tickets it is unsure of to a person instead of routing them. It runs on a laptop CPU with scikit-learn, and its confidence is calibrated so that a threshold can be set from the error rate a support team accepts.
 
 <!-- headline:start -->
